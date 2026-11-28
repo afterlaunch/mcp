@@ -1,11 +1,11 @@
 # AfterLaunch MCP server
 
-AfterLaunch watches how AI search and Google find your product, and hands you the next growth move with a draft ready. This repository is the home of its remote MCP server: connect Claude, ChatGPT, Claude Code, Codex or Cursor and your own AI can read the ranked moves, check AI visibility, take a move through to shipped and report it live.
+AfterLaunch is the growth agent for your product. It watches your AI visibility and SEO, decides your next move and puts your own AI to work on it. This repository is the home of its remote MCP server: connect Claude, ChatGPT, Claude Code, Codex or Cursor and your own AI can check AI visibility, read the ranked moves, take one through to shipped and report it live.
 
 - **Server URL:** `https://afterlaunch.io/api/mcp` (Streamable HTTP, nothing to install or run locally)
-- **Tools:** 58 (see the list below)
+- **Tools:** listed below; `tools/list` on connection is always current
 - **Sign-in:** OAuth 2.0 for Claude and ChatGPT, or an API key for coding agents
-- **Cost:** the free scan and the first 14 days cost nothing and need no card; then one plan, $149 a month
+- **Cost:** the free AI visibility check and a 7-day trial cost nothing and need no card; then Starter $20, Pro $99 or Scale $149 a month
 - **Licence:** MIT
 
 [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=afterlaunch&config=eyJ1cmwiOiJodHRwczovL2FmdGVybGF1bmNoLmlvL2FwaS9tY3AiLCJoZWFkZXJzIjp7IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgJHtlbnY6QUZURVJMQVVOQ0hfQVBJX0tFWX0ifX0=)
