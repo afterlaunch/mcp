@@ -10,7 +10,7 @@ Two things an agent cannot do inside one session, this server does: see what the
 - **Cost:** the free AI visibility check and a 7-day trial cost nothing and need no card; then Starter $20, Pro $99 or Scale $149 a month
 - **Licence:** MIT
 
-[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=afterlaunch&config=eyJ1cmwiOiJodHRwczovL2FmdGVybGF1bmNoLmlvL2FwaS9tY3AiLCJoZWFkZXJzIjp7IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgJHtlbnY6QUZURVJMQVVOQ0hfQVBJX0tFWX0ifX0=)
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=afterlaunch&config=eyJ1cmwiOiJodHRwczovL2FmdGVybGF1bmNoLmlvL2FwaS9tY3AiLCJoZWFkZXJzIjp7IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgJHtlbnY6QUZURVJMQVVOQ0hfQVBJX0tFWX0ifX0=) [![afterlaunch/mcp MCP server](https://glama.ai/mcp/servers/afterlaunch/mcp/badges/score.svg)](https://glama.ai/mcp/servers/afterlaunch/mcp)
 
 The Cursor button opens Cursor's own confirmation screen with the server filled in. It reads your key from the `AFTERLAUNCH_API_KEY` environment variable, so no key is ever written into a link or a file.
 
