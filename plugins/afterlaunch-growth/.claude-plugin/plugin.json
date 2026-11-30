@@ -1,5 +1,6 @@
 {
   "name": "afterlaunch-growth",
+  "displayName": "AfterLaunch",
   "description": "AfterLaunch, the growth agent for your product: see what AI search says about your product, keep the record of what shipped, get the next move. Covers growth marketing, SEO and AI answer-engine visibility (GEO) over MCP. Bundles the AfterLaunch remote MCP server and two skills: afterlaunch-growth, which teaches an agent the get_next_step loop (ask for the next step, do the briefed move, ship it and ask again), and findable.",
   "version": "1.2.0",
   "author": {
