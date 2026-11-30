@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "afterlaunch": {
+      "type": "http",
+      "url": "https://afterlaunch.io/api/mcp"
+    }
+  }
+}

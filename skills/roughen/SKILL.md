@@ -2,7 +2,7 @@
 name: roughen
 description: Make machine-written prose read as if a person typed it. Audits a finished piece against one register of the patterns that give AI writing away, fixes what fails, then puts back, by dice and at tolerances you set, the small roughness a person leaves behind. Prose only.
 when_to_use: Use on any finished piece of writing before it goes out, a post, an email, a page, a reply, when you ask does this sound like AI, or after any drafting step. Run it on hand-written work too; it only flags there.
-allowed-tools: Read Grep Glob Bash Edit
+allowed-tools: Read Grep Glob
 ---
 
 # Roughen

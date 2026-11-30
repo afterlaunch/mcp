@@ -36,7 +36,7 @@ It finds your client, takes your key or creates your account, writes the config 
 
 ## Install the plugin
 
-The plugin bundles the server config and three skills: `afterlaunch-growth`, which teaches the agent the `get_next_step` loop: ask for the next step, do it and ask again, plus `roughen` and `findable` from [afterlaunch/skills](https://github.com/afterlaunch/skills). Create an API key first at [afterlaunch.io/app/connect#keys](https://afterlaunch.io/app/connect#keys), or run `npx afterlaunch connect`.
+The plugin bundles the server config and three skills: `afterlaunch-growth`, which teaches the agent the `get_next_step` loop: ask for the next step, do it and ask again, plus `roughen` and `findable` from [afterlaunch/skills](https://github.com/afterlaunch/skills).
 
 ### Install in Claude Code
 
@@ -45,7 +45,7 @@ The plugin bundles the server config and three skills: `afterlaunch-growth`, whi
 /plugin install afterlaunch-growth@afterlaunch
 ```
 
-When you enable the plugin, Claude Code asks for your AfterLaunch API key. It masks the field and keeps the key in your system's secure credential store, not in a settings file, and sends it only as the bearer header to `https://afterlaunch.io/api/mcp`.
+You sign in with your AfterLaunch account, so there is no key to create.
 
 For the manual configs below (Cursor and Codex), export the key in your shell before you open the client:
 
@@ -87,7 +87,7 @@ Create an API key at [afterlaunch.io/app/connect#keys](https://afterlaunch.io/ap
 claude mcp add afterlaunch --scope user --transport http https://afterlaunch.io/api/mcp --header "Authorization: Bearer YOUR_AFTERLAUNCH_API_KEY"
 ```
 
-Replace YOUR_AFTERLAUNCH_API_KEY with the key. It goes into your private user config (`~/.claude.json`), outside every repository, so it is never committed. Or [install the plugin](#install-in-claude-code), which asks for the key itself.
+Replace YOUR_AFTERLAUNCH_API_KEY with the key. It goes into your private user config (`~/.claude.json`), outside every repository, so it is never committed. Or [install the plugin](#install-in-claude-code).
 
 ### Codex
 
@@ -323,8 +323,8 @@ Read it, then paste it into your file yourself. Nothing writes to your files on 
 
 ## What is in this repository
 
-- `.claude-plugin/`: the Claude plugin marketplace and plugin manifests.
-- `.mcp.json`: the Claude plugin's server config (URL plus bearer header filled from the key you enter when you enable the plugin).
+- `.claude-plugin/marketplace.json`: the Claude plugin marketplace manifest.
+- `plugins/afterlaunch-growth/`: the Claude plugin: its manifest, its server config (the URL alone; you sign in with OAuth), its README and the three skills.
 - `.cursor-plugin/plugin.json` and `mcp.json`: the Cursor plugin manifest and its server config (URL plus bearer header filled from the `AFTERLAUNCH_API_KEY` variable).
 - `gemini-extension.json`: the Gemini CLI extension manifest (URL plus bearer header filled from the `AFTERLAUNCH_API_KEY` setting).
 - `lhm.plugin.json`: the LobeHub market listing manifest.

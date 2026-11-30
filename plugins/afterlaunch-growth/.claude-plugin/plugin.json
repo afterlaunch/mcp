@@ -1,8 +1,7 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "afterlaunch-growth",
   "description": "AfterLaunch, the growth agent for your product: see what AI search says about your product, keep the record of what shipped, get the next move. Covers growth marketing, SEO and AI answer-engine visibility (GEO) over MCP. Bundles the AfterLaunch remote MCP server and three skills: afterlaunch-growth, which teaches an agent the get_next_step loop (ask for the next step, do the briefed move, ship it and ask again), plus roughen and findable.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "AfterLaunch",
     "url": "https://afterlaunch.io"
@@ -22,14 +21,5 @@
   ],
   "icon": "./assets/logo-400.png",
   "privacyPolicyUrl": "https://afterlaunch.io/privacy",
-  "termsOfServiceUrl": "https://afterlaunch.io/terms",
-  "userConfig": {
-    "AFTERLAUNCH_API_KEY": {
-      "type": "string",
-      "title": "AfterLaunch API key",
-      "description": "Bearer key from npx afterlaunch connect or afterlaunch.io",
-      "required": true,
-      "sensitive": true
-    }
-  }
+  "termsOfServiceUrl": "https://afterlaunch.io/terms"
 }
