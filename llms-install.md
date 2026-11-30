@@ -1,9 +1,14 @@
 # Install AfterLaunch from this file alone
 
+AfterLaunch is the growth agent for your product. Two things you cannot do
+inside one session, it does: see what the answer engines say about this product
+today, and remember what was decided, what shipped and what it earned. Then it
+ranks the next move, and you, the person's own AI, do the work.
+
 This file is the agent-onboarding acceptance test: an agent should be able to
 set AfterLaunch up end to end from this file, with the founder approving by
 email and no browser session required. There is no package to install and no
-local process to run; AfterLaunch is a remote MCP server over Streamable HTTP,
+local process to run; AfterLaunch runs as a remote MCP server over Streamable HTTP,
 authenticated with a bearer key.
 
 ## 0. The one command
@@ -66,18 +71,19 @@ in at `https://afterlaunch.io` and mint a key from Connect your AI (`https://aft
 
 ## 3. Confirm it works
 
-Call `whoami`. It returns the product run the key is bound to, the tier and the
-scopes. If it succeeds, the install is complete.
+Call `whoami`. It returns the product run the key is bound to, the plan bought
+(`plan_label`) and the scopes. If it succeeds, the install is complete.
 
 ## 4. What to do next
 
 Read `skills/afterlaunch-growth/SKILL.md` in this repository. It teaches the
-loop: confirm with `whoami`, open the session with `get_standup`, pull the
+loop: confirm with `whoami`, then call `get_next_step`, do what it returns and
+call it again (there is always a next move), pull the
 moves the founder has already said yes to with `list_queue` (claim each with
 `pick_up_job`, ship it, and report it with `report_job`: `needs_input` with
 your one question when you cannot ship without the answer, and `shipped` with
 the live address once it is live), read your moves with `list_feed` and
 `get_move` before improvising, act on moves with `ship_move` / `skip_move` /
 `undo_move` / `update_draft` / `archive_move`, write what you learn back with
-`record_insight`, and confirm with the founder before any tool that spends
-money (`refresh_scan`, `replenish_feed`).
+`record_insight`, and name the price and wait for the founder's yes before any
+tool that spends credits (`refresh_scan`).

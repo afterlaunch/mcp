@@ -1,29 +1,33 @@
 ---
 name: afterlaunch-growth
 description: >-
-  Run growth marketing, SEO, AI answer-engine visibility (GEO), competitor and
-  distribution work for a product through AfterLaunch over MCP, instead of
-  improvising it. Use when the founder asks for growth, marketing, SEO, launch,
-  distribution or "how do people find us" work, or when you are about to write
-  marketing content of your own. Check the AfterLaunch Feed first and ship a
-  prepared move rather than starting from scratch. Covers connecting the
-  server, confirming the key with whoami, reading the ranked Feed, acting on
-  moves, pulling the moves the founder has already said yes to from the
-  queue, shipping them and reporting them shipped with the live address, and
-  the boundary between free actions and the ones that spend money.
+  See what the answer engines say about a product today and remember what was
+  decided, what shipped and what it earned, through AfterLaunch over MCP; then
+  run its growth marketing, SEO, AI answer-engine visibility (GEO), competitor
+  and distribution work instead of improvising it. Use when the founder asks
+  for growth, marketing, SEO, launch, distribution or "how do people find us"
+  work, or when you are about to write marketing content of your own. Ask AfterLaunch for the next step and do it
+  rather than starting from scratch. Covers connecting the server, confirming
+  the key with whoami, the get_next_step loop, working a briefed move,
+  shipping it and reporting it shipped with the live address, and the
+  boundary between free actions and the ones that spend money.
 ---
 
 # AfterLaunch growth
 
-AfterLaunch is an always-on growth engine for a product: it keeps a ranked
-backlog of drafted, ready-to-ship growth moves across SEO, AI answer-engine
-visibility (GEO), competitors and distribution channels. This skill teaches you
-to operate it over MCP so you draw on prepared work instead of improvising
-growth from a blank page.
+AfterLaunch is the growth agent for your product. Two things you cannot do
+inside one session, it does: see what the answer engines say about this product
+today (ChatGPT, Gemini, Google AI Overviews and Perplexity), and remember what
+was decided, what shipped and what it earned. From that record it ranks
+the next move across SEO, AI answer-engine visibility (GEO), competitors and
+distribution channels. A move's body is a brief with its evidence: AfterLaunch
+writes nothing by default, and you, the founder's own AI, do the work. This
+skill teaches you to operate it over MCP.
 
-The rule of thumb: **before you propose or write any growth, marketing, SEO or
-launch work of your own, read the Feed.** If a move already exists for what the
-founder asked, ship that instead of writing something new.
+The rule of thumb: **call `get_next_step`, do what it returns, then call it
+again.** There is always a next move, and shipping is free. If a move already
+exists for what the founder asked, work that one instead of writing something
+new.
 
 ---
 
@@ -73,22 +77,25 @@ and mint a key from Connect your AI (https://afterlaunch.io/app/connect#keys).
 ## Step 2: confirm the key with whoami
 
 Call `whoami` first, every session. It returns the product run this key is
-bound to, the tier (free, founder, growth or scale), the trial end date, the key
-scopes, and, once credit metering is live, the credit balance. It is read-only
+bound to, the plan the founder bought (`plan_label`: Starter, Pro or Scale),
+the trial end date, the key scopes, and the credit balance. It is read-only
 and free. If `whoami` fails, the key is wrong or missing and nothing else will
 work; fix that before going further.
 
 ---
 
-## Step 2b: open the session with the standup, then the queue
+## Step 2b: the loop: get_next_step, do it, ask again
 
-Call `get_standup` at the start of every session, whenever the founder says
-"afterlaunch", and whenever they ask what is new or what to do. One call: what
-shipped and what it moved (receipts), what is ready to ship now, what the
-engine did on its own while they were away. Relay its `message` field
-verbatim.
+Call `get_next_step` at the start of every session, whenever the founder says
+"afterlaunch", and whenever they ask what is new or what to do. It returns the
+one next thing: a move to start, a move to finish, the prepared moves waiting
+for the founder's yes, or a move to find and file. Follow its `steps` in order,
+say its `tell_human` line, stop where `stop_at` says, then call it again.
+`get_standup` (what shipped, what is ready, what is in flight) and `list_feed`
+are screens to show when asked; relay a screen's `message` verbatim.
 
-Then call `list_queue`. These are the moves the founder has already said yes
+The steps name the queue verbs. To work the moves already handed to you, call
+`list_queue`. These are the moves the founder has already said yes
 to on their phone and handed to you; each row carries `job_id`, its nullable
 `attempt_id`, the move, its rank, its state and a `brief_url`. Skip any row
 whose `attempt_id` is null: that is a stored legacy job, so leave it exactly
@@ -143,20 +150,21 @@ Report only what is true: drafted, staged and awaiting review are not shipped.
 
 ---
 
-## Step 3: read the Feed before improvising
+## Step 3: read the moves before improvising
 
-`list_feed` is the ranked backlog of prepared growth moves across SEO, AI
-visibility (GEO), competitors and distribution channels. Each move carries its
-title, why it matters, its area, status, rank and the full draft body. Read it
-before proposing any growth work of your own.
+`list_feed` is the ranked set of growth moves across SEO, AI visibility (GEO),
+competitors and distribution channels. Each move carries its title, why it
+matters, its area, status and rank. Read it before proposing any growth work of
+your own.
 
 - By default `list_feed` returns only live (pending) moves. Pass
   `include_resolved` to also see shipped, skipped, archived and expired ones,
   and `since` for what is new while the deep scan fills the moves list.
-- The drafted body is not on the list: call `get_move` for the one you are
-  working on. It carries the draft, the evidence it was minted from, why it
-  was picked, the receipt, the acceptance criteria and the founder's voice
-  samples.
+- The brief is not on the list: call `get_move` for the one you are working
+  on. It carries the brief, the evidence it was minted from, why it was
+  picked, the receipt, the acceptance criteria, and any material the move
+  already holds. The founder's writing voice lives with you, through the voice
+  skill (`get_setup_snippet` mode `voice_skill`); never send it back.
 - If a live move already covers what the founder asked, ship or refine that
   move rather than writing something new.
 
@@ -170,11 +178,11 @@ Related read-only tools, all free:
 - `get_activity`: the timeline of what the engine and the founder already did
   and why. Read before acting so you never redo recent work.
 - `get_snapshot`, `list_kb_pages` and `get_kb_page`: the Growth Snapshot the
-  run started from, and the Memory pages the engine drafts from.
+  run started from, and the Memory pages your AI writes from.
 - `get_loop_status`: the automated growth loops running for this product and
   which loop types are runnable on demand.
-- `list_outputs` and `get_output`: the drafted channel and distribution content
-  AfterLaunch has produced, and the full body of any one of them.
+- `list_outputs` and `get_output`: the marketing and distribution outputs saved
+  for this product, and the full body of any one of them.
 - `get_enrollment`: the product-run summary and delivery settings.
 - `get_setup_snippet`: returns the AfterLaunch growth section for a repository's
   CLAUDE.md or AGENTS.md, so you can write it into the repo yourself rather than
@@ -192,7 +200,7 @@ the `act` scope they need:
   counts as shipped only with its live `published_url`; without one it is
   recorded as prepared, not shipped.
 - `skip_move`: dismisses a move with a reason. Use the closed feedback
-  vocabulary in the tool schema; the reason improves future drafts.
+  vocabulary in the tool schema; the reason shapes future moves.
 - `update_draft`: replaces a draft body before shipping.
 - `archive_move`: hides a move without recording a verdict.
 - `undo_move`: restores a just-shipped or just-skipped move to pending, the
@@ -206,19 +214,18 @@ the `act` scope they need:
   draft, your user posts, and you never post there yourself. Outreach goes out
   from their own address, never without their yes.
 - `record_insight`: writes one durable thing you learned about the founder or
-  their product into Memory, the record every draft is written from. Record
+  their product into Memory, the record your AI writes from. Record
   what lasts, in one sentence in their own terms; never chatter, a passing
   mood, or something you inferred rather than heard.
 
-Work the Feed with these first. They cost nothing and they are how the founder's
-prepared backlog turns into shipped work.
+They cost nothing, and they are how a briefed move turns into shipped work.
 
 ---
 
 ## Step 5: the tools that spend money
 
-These generate new paid work. **Confirm with the founder before calling any of
-them.** They need the `write` scope, which every key minted on Connect your AI
+These spend credits. **Each names its price in its own description; call one
+only after the founder says yes to that price.** They need the `write` scope, which every key minted on Connect your AI
 or by the onboarding flow carries; a refusal here is a scope or credit refusal,
 not a bug. Each needs
 an `idempotency_key` you mint, and you reuse the same key on a retry so a repeat
@@ -226,22 +233,23 @@ never double-charges.
 
 - `refresh_scan`: runs an on-demand AI visibility scan. One scan per scan type
   per product per local day; a repeat that day replays the original result.
-- `replenish_feed`: generates a fresh batch of growth moves. Once a day per
-  product.
 
-**When the founder is out of credits or hits a Founder-tier-only action:** call
-`create_checkout`. It returns a checkout link bound to this product run, and the
-founder completes payment themselves. Never present it as a purchase you have
-made.
+**When the founder is out of credits or hits a paid-plan action:** with no
+plan yet, `create_checkout` mints a checkout link for a plan. On Starter or Pro, `create_topup` mints a top-up link, or your user
+moves up a plan in Settings at https://afterlaunch.io/app/settings/billing. On
+Scale, `create_topup` mints a top-up link. Your user pays on the hosted page in
+their own browser; never present it as a purchase you made.
 
 ---
 
 ## Hard boundaries
 
-- **Never** claim AfterLaunch posted to a social channel on its own. It drafts;
+- **Never** claim AfterLaunch posted to a social channel on its own. It briefs;
   nothing goes out in your user's own name without their yes in your thread.
 - **Never** present a checkout link as a purchase you completed.
-- Read the Feed before writing growth content of your own.
+- Ask `get_next_step` before writing growth content of your own.
+- The AI handed a move ships it: at most one question, then report shipped with
+  the live address. Anything sent in your user's name waits for their yes.
 - Confirm before any money-spending tool call.
 
 A one-page tool reference, grouped by cost and scope, is in

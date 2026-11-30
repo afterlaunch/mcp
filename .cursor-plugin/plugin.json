@@ -1,14 +1,22 @@
 {
   "name": "afterlaunch-growth",
-  "version": "1.1.0",
-  "description": "The growth record and next move for your product, run through AfterLaunch over MCP: what ChatGPT, Gemini, Google AI Overviews and Perplexity say about it, what shipped and what it moved, and the next move, ranked and briefed. Skills teach the agent to read the ranked Feed and ship prepared moves, and the same server runs from an always-on agent on a schedule with a human yes before anything ships.",
+  "version": "1.2.0",
+  "description": "AfterLaunch, the growth agent for your product, over MCP: see what AI search says about it, remember what shipped and what it earned, then ask for the next step and do the work.",
   "author": {
     "name": "AfterLaunch"
   },
   "homepage": "https://afterlaunch.io/agents",
   "repository": "https://github.com/afterlaunch/mcp",
   "license": "MIT",
-  "keywords": ["marketing", "seo", "geo", "ai-visibility", "growth", "mcp", "always-on"],
+  "keywords": [
+    "marketing",
+    "seo",
+    "geo",
+    "ai-visibility",
+    "growth",
+    "mcp",
+    "always-on"
+  ],
   "logo": "assets/logo-400.png",
   "variables": {
     "type": "object",
@@ -19,6 +27,8 @@
         "description": "Bearer key from npx afterlaunch connect or afterlaunch.io"
       }
     },
-    "required": ["AFTERLAUNCH_API_KEY"]
+    "required": [
+      "AFTERLAUNCH_API_KEY"
+    ]
   }
 }

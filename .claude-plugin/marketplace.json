@@ -1,6 +1,6 @@
 {
   "name": "afterlaunch",
-  "description": "AfterLaunch: growth marketing, SEO and AI answer-engine visibility for your product, run by your agent over MCP.",
+  "description": "See what AI search says about your product, keep the record of what shipped, get the next move.",
   "owner": {
     "name": "AfterLaunch",
     "url": "https://afterlaunch.io"
@@ -9,7 +9,7 @@
     {
       "name": "afterlaunch-growth",
       "source": "./",
-      "description": "Run growth marketing, SEO and AI answer-engine visibility for a product through AfterLaunch over MCP. Reads a ranked backlog of prepared, ready-to-ship growth moves."
+      "description": "AfterLaunch, the growth agent for your product, over MCP: see what AI search says about it, remember what shipped and what it earned, then ask for the next step and do the work."
     }
   ]
 }

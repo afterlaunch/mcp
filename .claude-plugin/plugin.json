@@ -1,13 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "afterlaunch-growth",
-  "description": "Growth marketing, SEO and AI answer-engine visibility (GEO) for a product, run through AfterLaunch over MCP. Bundles the AfterLaunch remote MCP server, a skill that teaches an agent to read the ranked Feed and ship prepared growth moves instead of improvising, and two writing and site skills (roughen, findable).",
-  "version": "1.0.0",
+  "description": "AfterLaunch, the growth agent for your product: see what AI search says about your product, keep the record of what shipped, get the next move. Covers growth marketing, SEO and AI answer-engine visibility (GEO) over MCP. Bundles the AfterLaunch remote MCP server and three skills: afterlaunch-growth, which teaches an agent the get_next_step loop (ask for the next step, do the briefed move, ship it and ask again), plus roughen and findable.",
+  "version": "1.1.0",
   "author": {
     "name": "AfterLaunch",
     "url": "https://afterlaunch.io"
   },
   "homepage": "https://afterlaunch.io",
+  "documentationUrl": "https://afterlaunch.io/developers",
+  "supportUrl": "https://afterlaunch.io/contact",
   "repository": "https://github.com/afterlaunch/mcp",
   "license": "MIT",
   "keywords": [

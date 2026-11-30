@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.afterlaunch/agentic-growth-marketing",
-  "title": "AfterLaunch: the agentic growth marketing engine",
-  "description": "Growth marketing, SEO and GEO as agent tools: ranked moves, ship them, AI answer visibility.",
-  "version": "1.0.0",
+  "title": "AfterLaunch: the growth agent for your product",
+  "description": "See what AI search says about your product, keep the record of what shipped, get the next move.",
+  "version": "1.1.0",
   "websiteUrl": "https://afterlaunch.io",
   "repository": {
     "url": "https://github.com/afterlaunch/mcp",
@@ -23,7 +23,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <AfterLaunch API key>. Mint one at https://afterlaunch.io/app/connect#keys, or have your agent run the onboarding flow described at https://afterlaunch.io/llms.txt. claude.ai and ChatGPT can instead add https://afterlaunch.io/api/mcp as a custom connector and sign in over OAuth, with no key to paste.",
+          "description": "Sign in over OAuth: claude.ai, ChatGPT and other OAuth clients add https://afterlaunch.io/api/mcp as a custom connector and the token is issued for you. Header-only clients send Bearer <AfterLaunch API key>: run npx afterlaunch connect in your terminal, which creates or takes a key and writes the client config, or mint one at https://afterlaunch.io/app/connect#keys.",
           "isRequired": true,
           "isSecret": true
         }
