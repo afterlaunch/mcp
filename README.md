@@ -36,7 +36,7 @@ It finds your client, takes your key or creates your account, writes the config 
 
 ## Install the plugin
 
-The plugin bundles the server config and three skills: `afterlaunch-growth`, which teaches the agent the `get_next_step` loop: ask for the next step, do it and ask again, plus `roughen` and `findable` from [afterlaunch/skills](https://github.com/afterlaunch/skills).
+The plugin bundles the server config and two skills: `afterlaunch-growth`, which teaches the agent the `get_next_step` loop: ask for the next step, do it and ask again, and `findable` from [afterlaunch/skills](https://github.com/afterlaunch/skills).
 
 ### Install in Claude Code
 
@@ -324,7 +324,7 @@ Read it, then paste it into your file yourself. Nothing writes to your files on 
 ## What is in this repository
 
 - `.claude-plugin/marketplace.json`: the Claude plugin marketplace manifest.
-- `plugins/afterlaunch-growth/`: the Claude plugin: its manifest, its server config (the URL alone; you sign in with OAuth), its README and the three skills.
+- `plugins/afterlaunch-growth/`: the Claude plugin: its manifest, its server config (the URL alone; you sign in with OAuth), its README and two skills, `afterlaunch-growth` and `findable` (not `roughen`, whose script the directory does not accept).
 - `.cursor-plugin/plugin.json` and `mcp.json`: the Cursor plugin manifest and its server config (URL plus bearer header filled from the `AFTERLAUNCH_API_KEY` variable).
 - `gemini-extension.json`: the Gemini CLI extension manifest (URL plus bearer header filled from the `AFTERLAUNCH_API_KEY` setting).
 - `lhm.plugin.json`: the LobeHub market listing manifest.

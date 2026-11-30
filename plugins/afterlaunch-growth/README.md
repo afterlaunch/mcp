@@ -17,7 +17,7 @@ Two things an agent cannot do inside one session, this server does: see what the
 - **Take a move and ship it.** A move's body is a brief: AfterLaunch writes nothing by default, and your own AI does the work. The AI handed a move ships it through `accept_move`, `pick_up_job` and `report_job`, asks at most one question, and reports it shipped with the live address; anything sent in your name waits for your yes. A tool that spends credits names its price first, and the agent is told to ask for your yes before it calls one.
 - **Report it live.** `ship_move` records what is live and a receipt follows on the timeline. Later, `get_outcomes` and `get_scoreboard` show what it earned.
 
-The plugin bundles the server config and three skills: `afterlaunch-growth`, which teaches the agent the `get_next_step` loop: ask for the next step, do it and ask again, plus `roughen` and `findable` from [afterlaunch/skills](https://github.com/afterlaunch/skills).
+The plugin bundles the server config and two skills: `afterlaunch-growth`, which teaches the agent the `get_next_step` loop: ask for the next step, do it and ask again, and `findable` from [afterlaunch/skills](https://github.com/afterlaunch/skills).
 
 ## Install
 
@@ -68,7 +68,5 @@ No. It briefs the work, your own AI writes it, and anything sent in your name go
 - [Developers page and API reference](https://afterlaunch.io/developers)
 - [llms.txt](https://afterlaunch.io/llms.txt)
 - [Pricing](https://afterlaunch.io/pricing)
-
-`THIRD_PARTY.md`: the notices for the MIT work `roughen` adapts.
 
 Maintained by Team AfterLaunch. Licence: MIT.

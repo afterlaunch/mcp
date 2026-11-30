@@ -49,19 +49,10 @@ one minted.
 ## Step 1: connect (once)
 
 AfterLaunch is a remote MCP server over Streamable HTTP. There is no local
-process and nothing to execute on the machine; it authenticates with a bearer
-key. Connect it once per environment:
+process and nothing to execute on the machine. You sign in with your
+AfterLaunch account, so there is no key to create.
 
-```
-claude mcp add afterlaunch --scope user --transport http https://afterlaunch.io/api/mcp --header "Authorization: Bearer YOUR_AFTERLAUNCH_API_KEY"
-```
-
-Replace YOUR_AFTERLAUNCH_API_KEY with the key. It goes into the private user
-config (~/.claude.json), outside every repository, so it is never committed.
-Then run `claude mcp list` (AfterLaunch should read Connected) and restart
-Claude Code before calling its tools.
-
-If there is no key yet, read `https://afterlaunch.io/llms.txt` and run the
+If there is no account yet, read `https://afterlaunch.io/llms.txt` and run the
 agent onboarding flow: POST `https://afterlaunch.io/api/v1/onboard/start` with
 `{ "url": "<this product's URL>", "email": "<the founder's email>",
 "agent_label": "<your name>" }`, then poll

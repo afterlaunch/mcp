@@ -9,7 +9,7 @@
     {
       "name": "afterlaunch-growth",
       "source": "./plugins/afterlaunch-growth",
-      "description": "AfterLaunch, the growth agent for your product, over MCP: see what AI search says about it, remember what shipped and what it earned, then ask for the next step and do the work."
+      "description": "AfterLaunch, the growth agent for your product, over MCP: see what AI search says about it, remember what shipped and what it earned, then ask for the next step and do the work. Bundles two skills: afterlaunch-growth and findable."
     }
   ]
 }
