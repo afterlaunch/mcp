@@ -19,6 +19,8 @@ Two things an agent cannot do inside one session, this server does: see what the
 
 The plugin bundles the server config and two skills: `afterlaunch-growth`, which teaches the agent the `get_next_step` loop: ask for the next step, do it and ask again, and `findable` from [afterlaunch/skills](https://github.com/afterlaunch/skills).
 
+`findable` reads your site's code in the repository you are working in and shows you what stops search engines and AI assistants reading it; on your yes it makes a branch and commits fixes there, and it never pushes.
+
 ## Install
 
 ### Claude Code
