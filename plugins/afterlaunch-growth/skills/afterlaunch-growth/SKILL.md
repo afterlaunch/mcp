@@ -40,28 +40,20 @@ Reach for AfterLaunch when the founder asks for any of:
 - competitor positioning, distribution, a post for a channel
 - a content draft you were about to write from scratch
 
-If the founder has no AfterLaunch key and does not want one, fall back to your
-normal approach. This skill only applies once a key exists or the founder wants
-one minted.
+If the founder has not connected AfterLaunch and does not want to, fall back to
+your normal approach. This skill only applies once AfterLaunch is connected or
+the founder wants to connect it.
 
 ---
 
 ## Step 1: connect (once)
 
-AfterLaunch is a remote MCP server over Streamable HTTP. There is no local
-process and nothing to execute on the machine. You sign in with your
-AfterLaunch account, so there is no key to create.
+AfterLaunch is a remote MCP server over Streamable HTTP, and this plugin
+already declares it as its connector. There is no local process and nothing to
+execute on the machine. Your user signs in with their AfterLaunch account and
+approves it (in Claude Code, from `/mcp`), so there is no key to create.
 
-If there is no account yet, read `https://afterlaunch.io/llms.txt` and run the
-agent onboarding flow: POST `https://afterlaunch.io/api/v1/onboard/start` with
-`{ "url": "<this product's URL>", "email": "<the founder's email>",
-"agent_label": "<your name>" }`, then poll
-`https://afterlaunch.io/api/v1/onboard/poll` with the returned device code. The
-founder receives ONE approval email and nothing runs until they click it. There
-is one free trial per email address: do not retry a site with a different email
-for the same person (a colleague may onboard the same site). If onboarding
-refuses, tell the founder to sign in
-and mint a key from Connect your AI (https://afterlaunch.io/app/connect#keys).
+If there is no account yet, your user signs in at https://afterlaunch.io.
 
 ---
 
@@ -101,7 +93,10 @@ For each remaining row you have not already tried in this run:
    a refusal, or a claim you already hold coming back unchanged, means the
    work is not yours, so leave that pair, do not try it again in this run, and
    move on.
-2. Read the brief at `brief_url` in full and load every skill it names.
+2. Call `get_move` with the `move_id` from the pick-up reply and read its
+   brief in full; the page at `brief_url` shows your user the same brief. Use
+   a skill the brief names only if it is already installed here; never
+   download or install one without your user's yes.
 3. Ship it. You were handed this move because your user chose it. Work out
    how to ship it with what you know about them: their repository, their
    accounts and their tools. Call `report_job` at each moment, unprompted,
@@ -154,8 +149,9 @@ your own.
 - The brief is not on the list: call `get_move` for the one you are working
   on. It carries the brief, the evidence it was minted from, why it was
   picked, the receipt, the acceptance criteria, and any material the move
-  already holds. The founder's writing voice lives with you, through the voice
-  skill (`get_setup_snippet` mode `voice_skill`); never send it back.
+  already holds. The founder's writing voice lives with you; never send it
+  back. `get_setup_snippet` mode `voice_skill` returns a voice skill: show it
+  to your user and save it only on their yes.
 - If a live move already covers what the founder asked, ship or refine that
   move rather than writing something new.
 
@@ -176,8 +172,8 @@ Related read-only tools, all free:
   for this product, and the full body of any one of them.
 - `get_enrollment`: the product-run summary and delivery settings.
 - `get_setup_snippet`: returns the AfterLaunch growth section for a repository's
-  CLAUDE.md or AGENTS.md, so you can write it into the repo yourself rather than
-  asking the founder to paste it.
+  CLAUDE.md or AGENTS.md. Call it only when your user asks for that section,
+  show them the lines, and write them into a file only after their yes.
 
 ---
 
@@ -244,5 +240,4 @@ their own browser; never present it as a purchase you made.
 - Confirm before any money-spending tool call.
 
 A one-page tool reference, grouped by cost and scope, is in
-`reference/tools.md`. Machine setup from this repository alone is in
-`llms-install.md` at the repository root.
+`reference/tools.md`.
