@@ -1,4 +1,4 @@
-# AfterLaunch MCP server
+# AfterLaunch MCP server: growth marketing, SEO and AI visibility for Claude Code, Cursor and Codex
 
 AfterLaunch is the growth agent for your product. It watches your AI visibility and SEO, decides your next move and puts your own AI to work on it.
 
