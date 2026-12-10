@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.afterlaunch/agentic-growth-marketing",
-  "title": "AfterLaunch: the growth agent for your product",
-  "description": "See what AI search says about your product, keep the record of what shipped, get the next move.",
+  "title": "AfterLaunch: Your Always On Growth Agent & Growth Harness",
+  "description": "Always on Growth Agent: AI visibility, SEO, socials, competitors, and Growth Moves over MCP.",
   "version": "1.1.0",
   "websiteUrl": "https://afterlaunch.io",
   "repository": {

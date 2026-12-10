@@ -1,13 +1,13 @@
-# AfterLaunch MCP server: growth marketing, SEO and AI visibility for Claude Code, Cursor and Codex
+# AfterLaunch MCP server: your always on Growth Agent for Claude, ChatGPT, Claude Code, Cursor and Codex
 
-AfterLaunch is the growth agent for your product. It watches your AI visibility and SEO, decides your next move and puts your own AI to work on it.
+AfterLaunch is the always on Growth Agent and Growth Harness for your product. It connects your codebase, analytics, Google Search Console, Bing, AI visibility (ChatGPT, Perplexity, Gemini, Google AI Overviews), socials, communities, and competitors into one shared memory, prepares ranked Growth Moves your own AI ships over MCP, and verifies real Day 7 and Day 14 lift.
 
-Two things an agent cannot do inside one session, this server does: see what the answer engines say about a product today, and remember what was decided, what shipped and what it earned. This repository is the home of its remote MCP server: connect Claude, ChatGPT, Claude Code, Codex or Cursor and your own AI can check AI visibility, read the record, take the next move through to shipped and report it live.
+Two things an AI cannot do inside one session, this server does: continuously watch every surface where your product meets the internet (AI answers, Google Search, GitHub releases, PostHog, Stripe, Reddit, Hacker News, and rivals), and remember what was decided, what shipped, and what it earned. Connect Claude, ChatGPT, Claude Code, Codex, or Cursor and your own AI can read live visibility and search data, pull ranked Growth Moves, ship them, and report them live.
 
 - **Server URL:** `https://afterlaunch.io/api/mcp` (Streamable HTTP, nothing to install or run locally)
 - **Tools:** listed below; `tools/list` on connection is always current
 - **Sign-in:** OAuth 2.0 for Claude and ChatGPT, or an API key for coding agents
-- **Cost:** the free AI visibility check and a 7-day trial cost nothing and need no card; then Starter $20, Pro $99 or Scale $149 a month
+- **Cost:** a free growth scan (`https://afterlaunch.io/scan`) and a 7-day free trial with no card required; then Starter $20, Pro $99, or Scale $149 a month
 - **Licence:** MIT
 
 [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=afterlaunch&config=eyJ1cmwiOiJodHRwczovL2FmdGVybGF1bmNoLmlvL2FwaS9tY3AiLCJoZWFkZXJzIjp7IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgJHtlbnY6QUZURVJMQVVOQ0hfQVBJX0tFWX0ifX0=) [![afterlaunch/mcp MCP server](https://glama.ai/mcp/servers/afterlaunch/mcp/badges/score.svg)](https://glama.ai/mcp/servers/afterlaunch/mcp)
@@ -17,7 +17,7 @@ The Cursor button opens Cursor's own confirmation screen with the server filled 
 ## What an agent can do with it
 
 - **Ask for the next step.** `get_next_step` returns the one next thing to do: a move to start or finish, the work waiting for a yes, or a move to find and file, with its evidence, where to stop and what done is. Do it, then ask again; there is always a next move, and shipping is free.
-- **Read AI visibility.** `get_visibility` shows how ChatGPT, Gemini, Perplexity and Google AI Overviews answer the customer questions you track, with share of voice, the sources they cite and the gaps where rivals are named and you are not. `get_seo`, `get_competitors` and `get_scoreboard` cover the rest of the record.
+- **Read AI visibility.** `get_visibility` shows how ChatGPT, Gemini, Perplexity, and Google AI Overviews answer the customer questions you track, with mention rates, the sources they cite, and the gaps where rivals are named and you are not. `get_seo`, `get_competitors`, and `get_scoreboard` cover Search Console, Bing, technical SEO, rivals, and verified Day 7 and Day 14 lift.
 - **Read the ranked growth moves.** `list_feed` returns the backlog across SEO, AI visibility, competitors and distribution. `get_move` opens one with its evidence, source material, instructions and its brief.
 - **Take a move and ship it.** A move's body is a brief: AfterLaunch writes nothing by default, and your own AI does the work. The AI handed a move ships it through `accept_move`, `pick_up_job` and `report_job`, asks at most one question, and reports it shipped with the live address; anything sent in your name waits for your yes. A tool that spends credits names its price first, and the agent is told to ask for your yes before it calls one.
 - **Report it live.** `ship_move` records what is live and a receipt follows on the timeline. Later, `get_outcomes` and `get_scoreboard` show what it earned.
@@ -57,7 +57,7 @@ export AFTERLAUNCH_API_KEY=al_your_key_here
 
 ## Connect in one minute
 
-You need a scanned product first. Run the free AI visibility check at [afterlaunch.io](https://afterlaunch.io), because connecting needs a scanned product. The server URL is the same everywhere:
+You need a scanned product first. Paste your website URL into the free growth scan at [afterlaunch.io/scan](https://afterlaunch.io/scan) (no card required), because connecting needs a scanned product. The server URL is the same everywhere:
 
 ```
 https://afterlaunch.io/api/mcp
