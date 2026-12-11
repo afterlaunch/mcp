@@ -1,25 +1,25 @@
 # AfterLaunch
 
-AfterLaunch is the growth agent for your product. It watches your AI visibility and SEO, decides your next move and puts your own AI to work on it.
+AfterLaunch is your always on Growth Agent and Growth Harness over MCP. It connects your codebase (GitHub), product analytics (PostHog and GA4), Google Search Console, Bing, Stripe, AI visibility (ChatGPT, Perplexity, Gemini, and Google AI Overviews), socials, communities, and competitors into one shared memory, prepares ranked Growth Moves your own AI ships, and verifies real Day 7 and Day 14 lift.
 
-Two things an agent cannot do inside one session, this server does: see what the answer engines say about a product today, and remember what was decided, what shipped and what it earned.
+Two things an agent cannot do inside a single session, AfterLaunch does continuously: track how AI answer engines and search talk about your product today, and remember what was decided, what shipped, and what actually moved rankings and citations.
 
 - **Server URL:** `https://afterlaunch.io/api/mcp` (Streamable HTTP, nothing to install or run locally)
-- **Sign-in:** OAuth 2.0
-- **Cost:** the free AI visibility check and a 7-day trial cost nothing and need no card; then Starter $20, Pro $99 or Scale $149 a month
+- **Sign-in:** OAuth 2.0 (sign in with your AfterLaunch account; no manual credentials to create or paste)
+- **Pricing:** Free growth scan at [afterlaunch.io/scan](https://afterlaunch.io/scan) and a 7-day free trial (no card required); then Starter $20/mo, Pro $99/mo, or Scale $149/mo
 - **Licence:** MIT
 
-## What an agent can do with it
+## What your AI can do with it
 
-- **Ask for the next step.** `get_next_step` returns the one next thing to do: a move to start or finish, the work waiting for a yes, or a move to find and file, with its evidence, where to stop and what done is. Do it, then ask again; there is always a next move, and shipping is free.
-- **Read AI visibility.** `get_visibility` shows how ChatGPT, Gemini, Perplexity and Google AI Overviews answer the customer questions you track, with share of voice, the sources they cite and the gaps where rivals are named and you are not. `get_seo`, `get_competitors` and `get_scoreboard` cover the rest of the record.
-- **Read the ranked growth moves.** `list_feed` returns the backlog across SEO, AI visibility, competitors and distribution. `get_move` opens one with its evidence, source material, instructions and its brief.
-- **Take a move and ship it.** A move's body is a brief: AfterLaunch writes nothing by default, and your own AI does the work. The AI handed a move ships it through `accept_move`, `pick_up_job` and `report_job`, asks at most one question, and reports it shipped with the live address; anything sent in your name waits for your yes. A tool that spends credits names its price first, and the agent is told to ask for your yes before it calls one.
-- **Report it live.** `ship_move` records what is live and a receipt follows on the timeline. Later, `get_outcomes` and `get_scoreboard` show what it earned.
+- **Ask for the next move (`get_next_step`).** Returns the highest-leverage next move with live evidence, where to stop, and what done looks like. Execute it, report it shipped, and ask again.
+- **Read AI visibility and search (`get_visibility`, `get_seo`, `get_competitors`, `get_search_console`, `get_bing_search`).** See how ChatGPT, Perplexity, Gemini, and Google AI Overviews answer the questions your customers ask, which pages they cite, where rivals outrank you, and what needs fixing on your site.
+- **Connect your product stack (`get_github`, `get_product_analytics`, `get_analytics`, `get_revenue`).** Ground every move and social post in real PRs shipped, PostHog/GA4 metrics, and revenue milestones.
+- **Work the ranked Growth Moves queue (`list_feed`, `get_move`, `list_queue`, `pick_up_job`, `report_job`).** Every move arrives as a complete brief with evidence and acceptance criteria. Anything sent in your name waits for your explicit approval. Any tool that spends credits states its price first.
+- **Verify real outcomes (`ship_move`, `get_outcomes`, `get_scoreboard`).** Records what went live and measures Day 7 and Day 14 movement against your frozen baseline.
 
-The plugin bundles the server config and two skills: `afterlaunch-growth`, which teaches the agent the `get_next_step` loop: ask for the next step, do it and ask again, and `findable` from [afterlaunch/skills](https://github.com/afterlaunch/skills).
-
-`findable` reads your site's code in the repository you are working in and shows you what stops search engines and AI assistants reading it; on your yes it makes a branch and commits fixes there, and it never pushes.
+This plugin bundles the remote MCP connector and two skills:
+- `afterlaunch-growth`: teaches Claude the `get_next_step` growth loop over MCP.
+- `findable`: audits your local repository for crawlability, sitemap, metadata, and structured data issues, and opens fixes only on your approval.
 
 ## Install
 
@@ -30,45 +30,37 @@ The plugin bundles the server config and two skills: `afterlaunch-growth`, which
 /plugin install afterlaunch-growth@afterlaunch
 ```
 
-You sign in with your AfterLaunch account, so there is no key to create.
+Sign in via OAuth when prompted.
 
-### Claude
+### Claude (Web and Desktop)
 
-1. Open AfterLaunch under Connectors and press Connect.
-2. Approve AfterLaunch.
+1. Open AfterLaunch under Connectors or Plugins and click **Connect**.
+2. Sign in with your AfterLaunch account and approve the scopes.
 
-## Tools
+## Authentication and Scopes
 
-The live catalogue with exact input schemas is `tools/list` on connection, and the one-page reference in this repository is [`skills/afterlaunch-growth/reference/tools.md`](skills/afterlaunch-growth/reference/tools.md).
-
-## Authentication
-
-- **OAuth 2.0** for Claude and ChatGPT custom connectors. You sign in with your AfterLaunch account and approve. Discovery starts at `https://afterlaunch.io/.well-known/oauth-protected-resource/api/mcp`. The scopes are `read`, `act` and `write`.
-
-What the scopes allow:
+- **OAuth 2.0** discovery starts at `https://afterlaunch.io/.well-known/oauth-protected-resource/api/mcp`.
+- No local credentials or environment variables are read from your machine.
 
 | Scope | What it covers |
 |---|---|
-| `read` | The next step, the moves, the measured record, Memory, loops and saved outputs. |
-| `act` | Accepting, shipping, skipping, redrafting, archiving and restoring moves, the job queue, writing to Memory, and checkout links. Free. |
-| `write` | The metered run (`refresh_scan`) and starting a connection. Bounded by credits and per-account daily and monthly caps. |
-| `egress` | Publishing to a channel. Self-serve keys never carry it and no MCP tool uses it, so an agent cannot post on your behalf without a human. |
+| `read` | Next step, Growth Moves, AI visibility, SEO, competitors, connected analytics, Product Memory, loops, and saved outputs. |
+| `act` | Accepting, shipping, skipping, archiving, and restoring moves, the job queue, and writing to Product Memory. Free. |
+| `write` | On-demand scans (`refresh_scan`) and starting a data-source connection. Bounded by plan credits and daily/monthly spend caps. |
+| `egress` | Direct publishing to external channels. Never granted to self-serve connections and not exposed as an MCP tool, so Claude never posts publicly without you. |
 
-## Questions
+## Data Handling
 
-### Do I need to install anything?
-
-No. It is a remote server. There is no local process and nothing to run on your machine.
-
-### Does it post to my social accounts?
-
-No. It briefs the work, your own AI writes it, and anything sent in your name goes out only on your yes. A self-serve key has no permission to publish to a channel. On Reddit and Hacker News the posture is draft-only for the connected agent as well.
+- AfterLaunch stores your account profile, connected source readings, Product Memory rules, Growth Moves, and verification receipts while your account is active.
+- Neither bundled skill sends data to any service other than `https://afterlaunch.io/api/mcp`.
+- Full privacy policy: [afterlaunch.io/privacy](https://afterlaunch.io/privacy).
 
 ## Links
 
-- [afterlaunch.io](https://afterlaunch.io)
-- [Developers page and API reference](https://afterlaunch.io/developers)
-- [llms.txt](https://afterlaunch.io/llms.txt)
+- [Website](https://afterlaunch.io)
+- [Free Growth Scan](https://afterlaunch.io/scan)
+- [Connect Your AI & Docs](https://afterlaunch.io/agents)
 - [Pricing](https://afterlaunch.io/pricing)
+- [Support](https://afterlaunch.io/contact) (`hello@afterlaunch.io`)
 
 Maintained by Team AfterLaunch. Licence: MIT.

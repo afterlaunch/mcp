@@ -1,23 +1,27 @@
 {
   "name": "afterlaunch-growth",
   "displayName": "AfterLaunch",
-  "description": "AfterLaunch, the growth agent for your product: see what AI search says about your product, keep the record of what shipped, get the next move. Covers growth marketing, SEO and AI answer-engine visibility (GEO) over MCP. Bundles the AfterLaunch remote MCP server and two skills: afterlaunch-growth, which teaches an agent the get_next_step loop (ask for the next step, do the briefed move, ship it and ask again), and findable.",
-  "version": "1.2.1",
+  "description": "Your always on Growth Agent over MCP. Connects your codebase, analytics, Search Console, Bing, AI visibility (ChatGPT, Perplexity, Gemini, Google AI Overviews), socials, communities, and competitors into one shared memory, prepares ranked Growth Moves your own AI ships, and verifies real Day 7 and Day 14 lift.",
+  "version": "1.2.2",
   "author": {
     "name": "AfterLaunch",
     "url": "https://afterlaunch.io"
   },
   "homepage": "https://afterlaunch.io",
-  "documentationUrl": "https://afterlaunch.io/developers",
+  "documentationUrl": "https://afterlaunch.io/agents",
   "supportUrl": "https://afterlaunch.io/contact",
   "repository": "https://github.com/afterlaunch/mcp",
   "license": "MIT",
   "keywords": [
+    "growth-agent",
     "marketing",
     "seo",
     "geo",
+    "aeo",
     "ai-visibility",
     "growth",
+    "competitors",
+    "socials",
     "mcp"
   ],
   "icon": "./.claude-plugin/icon.png",
