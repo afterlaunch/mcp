@@ -49,6 +49,18 @@ The plugin bundles the server config and two skills: `afterlaunch-growth`, which
 
 You sign in with your AfterLaunch account, so there is no key to create.
 
+### Install in Cursor
+
+This repository ships a Cursor plugin manifest (`.cursor-plugin/plugin.json`), the remote server config (`mcp.json`), the growth workflow rule (`rules/afterlaunch-growth.mdc`), and the bundled skills (`skills/`). Use the Install in Cursor button above, install from Cursor's plugin directory, or link the repository into `~/.cursor/plugins/local/afterlaunch-growth` and reload Cursor. Export `AFTERLAUNCH_API_KEY` in your shell before opening Cursor.
+
+### Install in Gemini CLI
+
+```sh
+gemini extensions install https://github.com/afterlaunch/mcp
+```
+
+Gemini CLI reads `gemini-extension.json`, asks for your AfterLaunch API key, and stores it in the system keychain as the bearer header for `https://afterlaunch.io/api/mcp`.
+
 For the manual configs below (Cursor and Codex), export the key in your shell before you open the client:
 
 ```sh
@@ -327,7 +339,7 @@ Read it, then paste it into your file yourself. Nothing writes to your files on 
 
 - `.claude-plugin/marketplace.json`: the Claude plugin marketplace manifest.
 - `plugins/afterlaunch-growth/`: the Claude plugin: its manifest, its server config (the URL alone; you sign in with OAuth), its README and two skills, `afterlaunch-growth` and `findable` (not `roughen`, whose script the directory does not accept).
-- `.cursor-plugin/plugin.json` and `mcp.json`: the Cursor plugin manifest and its server config (URL plus bearer header filled from the `AFTERLAUNCH_API_KEY` variable).
+- `.cursor-plugin/plugin.json`, `mcp.json`, and `rules/afterlaunch-growth.mdc`: the Cursor plugin manifest, remote server config (URL plus bearer header filled from the `AFTERLAUNCH_API_KEY` variable), and Cursor workflow rule.
 - `gemini-extension.json`: the Gemini CLI extension manifest (URL plus bearer header filled from the `AFTERLAUNCH_API_KEY` setting).
 - `lhm.plugin.json`: the LobeHub market listing manifest.
 - `skills/afterlaunch-growth/`: the skill and its one-page tool reference.

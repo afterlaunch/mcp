@@ -1,23 +1,32 @@
 {
   "name": "afterlaunch-growth",
-  "version": "1.2.0",
+  "displayName": "AfterLaunch",
+  "version": "1.2.2",
   "description": "AfterLaunch, the growth agent for your product, over MCP: see what AI search says about it, remember what shipped and what it earned, then ask for the next step and do the work.",
   "author": {
-    "name": "AfterLaunch"
+    "name": "AfterLaunch",
+    "url": "https://afterlaunch.io"
   },
   "homepage": "https://afterlaunch.io/agents",
   "repository": "https://github.com/afterlaunch/mcp",
   "license": "MIT",
   "keywords": [
+    "growth-agent",
     "marketing",
     "seo",
     "geo",
+    "aeo",
     "ai-visibility",
     "growth",
+    "competitors",
+    "analytics",
     "mcp",
     "always-on"
   ],
   "logo": "assets/logo-400.png",
+  "rules": [
+    "rules/afterlaunch-growth.mdc"
+  ],
   "variables": {
     "type": "object",
     "properties": {

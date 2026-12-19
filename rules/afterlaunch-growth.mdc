@@ -1,0 +1,14 @@
+---
+description: Use AfterLaunch MCP when auditing SEO, AI search visibility (ChatGPT, Perplexity, Gemini, Google AI Overviews), competitors, or deciding what growth change to ship next.
+globs:
+alwaysApply: false
+---
+
+# AfterLaunch: Always on Growth Agent (MCP Workflow)
+
+When the user asks about growth, marketing, SEO, AI search visibility (GEO/AEO), competitors, traffic, or what growth move to ship next:
+
+1. Call `whoami` once if needed to confirm the connected product and plan, then call `get_next_step` on the `afterlaunch` MCP server for the highest leverage next move. Use `get_standup` or `list_feed` when the user asks for an overview screen.
+2. Relay any returned screen verbatim in a code block and let the user pick a move, or call `get_move` for the full evidence brief and acceptance criteria.
+3. Ground technical SEO, structured data, comparison page, or funnel changes in live verified evidence from `get_visibility`, `get_seo`, `get_competitors`, `get_scoreboard`, and connected stack tools where enabled (`get_search_console`, `get_analytics`, `get_bing_search`, `get_github`, `get_product_analytics`, `get_revenue`).
+4. Never ship or publish externally in the user's name without explicit approval, and name the credit price and wait for a yes before calling any metered tool (`refresh_scan`). After work is live, record it via `ship_move` (or `report_job` on a claimed queue job) with its live URL so AfterLaunch verifies Day 7 and Day 14 lift.
