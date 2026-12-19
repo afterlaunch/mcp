@@ -1,5 +1,7 @@
 # AfterLaunch MCP server: your always on Growth Agent for Claude, ChatGPT, Claude Code, Cursor and Codex
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-afterlaunch-mcp-69703e61/badge.svg)](https://www.tensorblock.co/mcp/servers/github-afterlaunch-mcp-69703e61)
+
 AfterLaunch is the always on Growth Agent and Growth Harness for your product. It connects your codebase, analytics, Google Search Console, Bing, AI visibility (ChatGPT, Perplexity, Gemini, Google AI Overviews), socials, communities, and competitors into one shared memory, prepares ranked Growth Moves your own AI ships over MCP, and verifies real Day 7 and Day 14 lift.
 
 Two things an AI cannot do inside one session, this server does: continuously watch every surface where your product meets the internet (AI answers, Google Search, GitHub releases, PostHog, Stripe, Reddit, Hacker News, and rivals), and remember what was decided, what shipped, and what it earned. Connect Claude, ChatGPT, Claude Code, Codex, or Cursor and your own AI can read live visibility and search data, pull ranked Growth Moves, ship them, and report them live.
